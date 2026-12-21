@@ -1,0 +1,19 @@
+{
+  "doc_code": "PROJECT-ORG-AREA-PM-MOM-004-0",
+  "meeting_date": "2026-12-22",
+  "meeting_time": "9:00 A.M.",
+  "venue": "Online_Team",
+  "chairperson": "Chair A",
+  "recorder": "Recorder B",
+  "subject_en": "Document Submission Coordination",
+  "subject_zh": "文件提交协调会议",
+  "attendees": [
+    {"name": "Sample A / 示例甲", "email": "a@example.invalid", "organization": "Contractor"},
+    {"name": "Sample B / 示例乙", "email": "b@example.invalid", "organization": "Owner"}
+  ],
+  "items": [
+    {"title_en": "Submission List", "title_zh": "提交清单", "discussion_en": "The participants discussed the list of required documents.", "discussion_zh": "双方讨论了所需文件清单。", "conclusion_en": "The list is pending confirmation.", "conclusion_zh": "清单尚待确认。", "action_en": "The contractor will update the list for review.", "action_zh": "承包商将更新清单供审核。", "pic": ["Sample A / 示例甲"], "deadline": "2026-12-25", "remarks": ""},
+    {"title_en": "Review Schedule", "title_zh": "审核计划", "discussion_en": "The owner requested an updated review schedule.", "discussion_zh": "业主要求提供更新的审核计划。", "action_en": "The owner will confirm the review date.", "action_zh": "业主将确认审核日期。", "pic": ["Sample B / 示例乙"], "deadline": "TBC", "remarks": ""}
+  ],
+  "attached": ""
+}
