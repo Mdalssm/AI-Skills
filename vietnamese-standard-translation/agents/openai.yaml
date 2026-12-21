@@ -1,0 +1,13 @@
+interface:
+  display_name: 越南工程规范翻译
+  short_description: 智能提取：原生文字、本地OCR优先，严重不可辨认时才检索同版；统一局部抽检
+  default_prompt: 使用 $vietnamese-standard-translation 智能提取并完整翻译上传的越南规范为中文 Word，统一前中后和局部抽检，严重模糊才查同版网页，疑义黄色高亮。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
