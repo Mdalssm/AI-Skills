@@ -3,7 +3,7 @@ name: vietnamese-standard-translation
 description: Translate user-supplied Vietnamese engineering standards (TCVN, QCVN), regulations, technical specifications and reports into Chinese, including scanned pages, figures and tables. Default to in-place PDF translation preserving pagination, layout, English, symbols, formulas and data. Use editable Word output only on explicit request. Use for new translations, batch jobs, continuations and draft corrections such as “翻译吧”, “继续翻译”, “补译图表” or “转成中文 Word”.
 ---
 
-# 越南工程规范翻译
+# 越南工程规范翻译（2.0版本）
 
 ## 先确定交付格式
 

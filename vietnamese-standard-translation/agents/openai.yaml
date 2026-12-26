@@ -1,5 +1,5 @@
 interface:
-  display_name: 越南工程规范翻译
+  display_name: 越南工程规范翻译（2.0版本）
   short_description: 越南工程规范中文翻译，默认交付 PDF，仅按明确要求交付 Word
   default_prompt: 使用 $vietnamese-standard-translation 将用户提供的越南语文件翻译成中文。翻译、排版、核验和交付均以本技能最新版 SKILL.md 为准。默认只交付中文 PDF，仅在用户明确要求交付 Word 时生成可编辑的 Word 文档。
   icon_small: assets/icon.svg
