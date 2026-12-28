@@ -127,6 +127,25 @@ def deadline(value):
     return format_date(s)
 
 
+def attachment_text(value):
+    """Return reviewed attachment text, defaulting unknown values to TBC."""
+    text = blank_or(value).strip()
+    if text.casefold() in {"", "tbc", "++", "xxx", "待确认", "待定"}:
+        return "TBC"
+    # An explicit confirmed "None" or file names supplied as text are retained.
+    return text
+
+
+def set_attachments(doc, data):
+    # Always replace the template's attachment paragraph, even when omitted.
+    attached = [p for p in doc.paragraphs if re.match(r"^\s*Attached\s*[:：]", p.text, re.I)]
+    if len(attached) != 1:
+        fail("Expected one Attached paragraph; use manual template editing")
+    expected = "Attached: " + attachment_text(data.get("attached"))
+    set_paragraph(attached[0], expected)
+    return expected
+
+
 def fill(template, data, output):
     if template.resolve() == output.resolve() or output.exists():
         fail("Output must be a new DOCX; do not overwrite any existing file")
@@ -209,11 +228,7 @@ def fill(template, data, output):
         set_cell_lines(row.cells[2], pic_lines)
         set_cell(row.cells[3], deadline(item.get("deadline")))
         set_cell(row.cells[4], blank_or(item.get("remarks")))
-    if "attached" in data:
-        attached = [p for p in doc.paragraphs if re.match(r"^\s*Attached\s*[:：]", p.text, re.I)]
-        if len(attached) != 1:
-            fail("Expected one Attached paragraph")
-        set_paragraph(attached[0], "Attached: " + blank_or(data.get("attached")))
+    expected_attachment = set_attachments(doc, data)
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.save(output)
     check = Document(output)
@@ -225,7 +240,10 @@ def fill(template, data, output):
         fail("Output document code mismatch")
     if len(check.sections) != len(doc.sections):
         fail("Output section count mismatch")
-    print(f"Created {output} ({len(invitees)} attendees, {len(agenda)} issues). Review bilingual accuracy and render the layout before delivery.")
+    output_attachments = [p.text for p in check.paragraphs if re.match(r"^\s*Attached\s*[:：]", p.text, re.I)]
+    if output_attachments != [expected_attachment]:
+        fail("Output attachment mismatch")
+    print(f"Created {output} ({len(invitees)} attendees, {len(agenda)} issues). Review bilingual accuracy, fixed structure and pending fields before delivery.")
 
 
 def main():
