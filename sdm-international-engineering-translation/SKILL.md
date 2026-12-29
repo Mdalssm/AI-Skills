@@ -1,9 +1,11 @@
 ---
-name: vietnamese-standard-translation
-description: Translate user-supplied engineering standards (including TCVN and QCVN), regulations, specifications and reports such as geotechnical surveys from any language into Chinese. Identify languages and matching passages locally, including on scans. Keep existing parallel English and translate its counterpart into Chinese. Translate all unpaired English, including figure labels, captions and table headers. Preserve technical codes, symbols, formulas and data. Default to in-place PDF translation preserving pagination and layout. Use editable Word output only on explicit request. Use for new translations, batch jobs, continuations and draft corrections such as “翻译吧”, “继续翻译”, “补译图表” or “转成中文 Word”.
+name: sdm-international-engineering-translation
+description: Translate PDF and Word engineering documents from any language into Chinese with SDM. Use for standards (including TCVN and QCVN), technical specifications, regulations, geotechnical reports, scanned documents, bilingual layouts, batch jobs, continuations and draft corrections. Keep existing parallel English and translate its counterpart into Chinese. Translate unpaired English, including figure labels, captions and table headers. Preserve pagination, layout, technical codes, symbols, formulas and data. Deliver a Chinese PDF by default. Deliver editable Word only on explicit request. Example requests include “翻译吧”, “继续翻译”, “补译图表” and “转成中文 Word”.
 ---
 
-# 越南工程规范翻译（2.0版本）
+# SDM 国际工程资料翻译（PDF / Word）
+
+适用于各国工程规范、技术法规、技术规格书、地勘报告等 PDF 和 Word 资料的中文翻译与校核。各项目共用本流程，按当前项目选用术语表、原件和工作目录。地名、行政区划和标准代号按资料所属国家或地区核实，越南专用规则仅适用于对应内容。
 
 ## 逐区判断语言和英文对照关系（所有语种，PDF 和 Word 通用）
 
@@ -15,7 +17,7 @@ description: Translate user-supplied engineering standards (including TCVN and Q
 
 ## 先确定交付格式
 
-- **每份原件默认只交付一份中文 PDF**。新文件只说“翻译吧”“再来一个”或未指定格式时，直接在原 PDF 的工作副本上按逐区判定结果原位替换待译文字，不经 Word 中转。只咨询格式、成本或方法时直接回答。
+- **每份原件默认只交付一份中文 PDF**。新文件只说“翻译吧”“再来一个”或未指定格式时，在原 PDF 工作副本上原位替换待译文字，不经 Word 中转。只有 Word 原件时，以其实际渲染结果为分页和版式基准。只咨询格式、成本或方法时直接回答。
 - **仅在用户明确要求交付 Word（.docx）时**，启用下文的可编辑 Word 流程。仅提供 Word 初稿、提及 Word、说“不用 Word”都不触发。只有明确要求两种格式时才分别生成、验收和交付。
 - 同一任务的“继续”“修一下”沿用该任务明确指定的格式，用户最新要求优先。新任务恢复默认 PDF。交付格式与输入文件、专业复核模式分别判断。遇到困难不得擅自切换格式。
 
@@ -43,16 +45,17 @@ description: Translate user-supplied engineering standards (including TCVN and Q
 
 | 类别 | 默认模式 |
 | --- | --- |
-| QCVN（国家技术法规）、TCVN（越南国家标准）及同类正式国家工程技术规范 | 工程标准模式 |
-| 发布/实施通知 TT、一般法律 Luật、法令 NĐ-CP、决定 QĐ、普通 QCĐP、说明与报告等其他文件 | 极速模式 |
-| TT/NĐ-CP 与所附国家技术标准正文合订 | 发布条文极速，所附标准正文工程标准；按选定格式合并为一份完整译文 |
+| 各国正式工程技术标准和国家技术法规（如越南 TCVN、QCVN） | 工程标准模式 |
+| 发布或实施通知、一般法律、法令、决定、普通地方技术法规、说明与报告等（越南文件示例包括 TT、Luật、NĐ-CP、QĐ、普通 QCĐP） | 极速模式 |
+| 发布文件与所附国家技术标准正文合订 | 发布条文按极速模式复核，所附标准正文按工程标准模式复核，按选定格式合并为一份完整译文 |
 
 根据原文正式标题和正文性质判断，用户明示模式优先。工程标准专业条文质量目标 95%、普通描述 93%；极速总体 93%、复杂关键专业条文仍按 95% 目标。两模式关键技术数据目标 100% 保持原值；强制条件、禁止、例外、适用范围与责任边界必须准确。百分比是质量目标而非实测准确率或可容许错译比例。极速仅减少重复润色和同页细排版，不豁免逐条复核、关键工程条款专项复核、锁页、视觉元素及校验。
 
 ## 选择处理路径
 
 - **从原 PDF 翻译**。默认沿用原页和原表格网格，按「最短可靠流程」逐页替换待译文字。明确要求 Word 时才重建可编辑正文与表格。
-- **已有译稿**。按下一节复用已核验内容。仅有 Word 源文件且需 PDF 时，先渲染该文件，确认页数与版式，以渲染结果作为原位处理基准。
+- **从 Word 原件翻译**。先渲染原件，确认实际页数与版式。默认以渲染出的 PDF 为基准原位翻译。明确要求 Word 时，在原件副本中保留可编辑的正文、表格、公式和标题结构，逐页对照渲染结果验收。
+- **已有译稿**。按下一节复用已核验内容。
 
 ## 已有译稿的补译与校核
 

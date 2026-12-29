@@ -1,7 +1,7 @@
 interface:
-  display_name: 越南工程规范翻译（2.0版本）
-  short_description: "多语种工程规范与地勘报告中译，保留英文对照，独立英文译成中文"
-  default_prompt: "使用 $vietnamese-standard-translation 按最新版 SKILL.md 将用户提供的工程资料译成中文。保留已有英文对照，独立英文译成中文。默认只交付中文 PDF，仅在用户明确要求时交付可编辑的 Word 文档。"
+  display_name: "SDM 国际工程资料翻译（PDF / Word）"
+  short_description: "多语种工程资料中译，默认交付 PDF，按需交付可编辑 Word"
+  default_prompt: "使用 $sdm-international-engineering-translation 将所给 PDF 或 Word 工程资料译成中文，保留已有英文对照，独立英文译成中文。默认交付中文 PDF，仅在明确要求时交付可编辑的 Word 文档。"
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
